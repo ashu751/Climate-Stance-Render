@@ -1,0 +1,12 @@
+# Serving only (CPU). Used by the Dockerfile.
+transformers>=4.40,<5
+sentencepiece
+protobuf
+tiktoken
+emoji
+numpy
+pandas
+huggingface_hub
+fastapi
+uvicorn[standard]
+python-multipart

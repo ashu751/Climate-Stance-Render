@@ -1,0 +1,20 @@
+# Full environment (training notebook + serving). Kaggle already has most of these.
+torch>=2.1
+transformers>=4.40,<5
+sentencepiece
+protobuf
+tiktoken
+emoji
+numpy
+pandas
+scikit-learn
+matplotlib
+sentence-transformers
+indic-transliteration
+datasets
+peft
+huggingface_hub
+fastapi
+uvicorn[standard]
+python-multipart
+httpx

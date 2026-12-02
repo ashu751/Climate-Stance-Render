@@ -1,0 +1,23 @@
+# Render blueprint. Only works if this file sits at the ROOT of the GitHub repo.
+# If the code stays in the indic-climate-stance/ subfolder, create the service in the dashboard instead
+# (docs/DEPLOY.md) and set Root Directory to indic-climate-stance.
+#
+# standard = 1 CPU / 2 GB (new plan id 1c-2g). Models are loaded one at a time so the 3 model ensemble fits.
+# For fast single predictions use plan pro (2 CPU / 4 GB, 2c-4g) with STANCE_SEQUENTIAL=0 and STANCE_DTYPE=bf16.
+services:
+  - type: web
+    name: indic-climate-stance
+    runtime: docker
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: MODEL_REPO          # Hugging Face model repo that holds the weights (storage only)
+        value: YOUR_HF_USERNAME/indic-climate-stance
+      - key: HF_TOKEN            # read token, needed because the repo is private
+        sync: false
+      - key: GROUP_ID
+        value: YOUR_GROUP_ID
+      - key: STANCE_SEQUENTIAL
+        value: "1"
+      - key: STANCE_DTYPE
+        value: fp32
